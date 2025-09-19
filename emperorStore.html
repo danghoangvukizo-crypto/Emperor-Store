@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EMPEROR — Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --panel:#0f1620;
+    --accent:#00aaff;
+    --gold:#00aaff;
+    --muted:#9aa3b2;
+    --card:#0f1720;
+  }
+  *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,sans-serif}
+  body{margin:0;background:linear-gradient(180deg,#0b0e18 0%, #05060a 100%);color:#e6eef6;min-height:100vh;overflow-x:hidden}
+  /* top promo bar */
+  .promo{background:linear-gradient(90deg,#1b2330,#111827);padding:10px 24px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+  .promo-left{display:flex;align-items:center;gap:12px}
+  .ribbon{background:#ff4b4b;color:white;padding:6px 10px;border-radius:6px;font-weight:700;font-size:13px}
+  .promo-text{color:#b9dfe1;font-size:14px}
+  .promo-text a{color:var(--accent);text-decoration:none;font-weight:700}
+  /* header */
+  header{display:flex;align-items:center;gap:24px;padding:18px 36px;background:transparent}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand h1{margin:0;font-size:20px;letter-spacing:0.6px}
+  /* centered pill nav */
+  .nav-pill{flex:1;display:flex;justify-content:center}
+  .nav-inner{background:rgba(255,255,255,0.02);padding:10px 18px;border-radius:28px;display:flex;gap:28px;align-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+  .nav-item{position:relative;color:rgba(220,230,255,0.7);text-decoration:none;font-weight:700;padding:6px 8px;font-size:14px}
+  .nav-item.active{color:white}
+  .badge-new{background:#ff4b4b;color:white;font-size:11px;padding:4px 6px;border-radius:999px;margin-left:6px;font-weight:800}
+  .nav-item::after{content:'';position:absolute;left:0;right:0;height:3px;bottom:-8px;width:0;background:var(--accent);border-radius:2px;transition:width .25s ease}
+  .nav-item.active::after{width:40px;margin:auto}
+  /* actions right */
+  .actions{display:flex;align-items:center;gap:14px}
+  .countdown{background:#0b1220;padding:8px 14px;border-radius:8px;font-weight:800;color:#fff;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+  .btn{padding:10px 14px;border-radius:10px;font-weight:800;border:none;cursor:pointer}
+  .btn-cta{background:linear-gradient(90deg,#2ee3a9,#00c892);color:#042018}
+  .btn-discord{background:linear-gradient(90deg,#00a6ff,#6f5bff);color:white}
+  .btn-buy{background:#111827;color:white;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+  /* layout */
+  .container{max-width:1200px;margin:32px auto;padding:0 24px}
+  .hero{display:grid;grid-template-columns:1fr 440px;gap:36px;align-items:start;padding-top:20px}
+  .hero-left h2{font-size:72px;line-height:0.9;margin:0;font-weight:900;color:white;letter-spacing:2px;text-transform:uppercase}
+  .hero-pill{display:inline-block;margin:22px 0;padding:16px 30px;border-radius:30px;background:linear-gradient(90deg,#0f2230,#08202a);box-shadow:0 10px 30px rgba(0,0,0,0.6), 0 0 40px rgba(0,0,0,0.3);border:3px solid rgba(255,255,255,0.03)}
+  .hero-desc{color:var(--muted);max-width:700px;margin-top:18px;font-size:15px;line-height:1.6}
+  .cta-row{display:flex;gap:18px;margin-top:28px}
+  .cta{padding:12px 22px;border-radius:14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+  .cta-media{background:linear-gradient(90deg,#1dd1ff,#6a8cff);color:white;box-shadow:0 8px 30px rgba(30,120,255,0.12)}
+  .cta-buy{background:linear-gradient(90deg,#0b1220,#0a0914);border:2px solid rgba(255,220,0,0.06);color:white;box-shadow:0 12px 40px rgba(255,215,0,0.06)}
+  /* right column videos */
+  .videos iframe{
+    width:100%;
+    aspect-ratio:16/9;
+    border-radius:12px;
+    border:0;
+    box-shadow:0 8px 30px rgba(0,0,0,0.6);
+  }
+  .videos .vid{margin-bottom:18px}
+  /* paid section */
+  .paid-section{margin-top:36px}
+  .card{background:linear-gradient(180deg,#0f1620,#0b1116);border-radius:12px;padding:18px;border:1px solid rgba(255,215,0,0.06);box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+  .card h3{color:var(--gold);margin:0 0 8px 0}
+  .card .sub{color:var(--accent);font-weight:700;margin-top:12px;margin-bottom:8px}
+  .price-box{background:#071018;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);color:#dceefd;margin-top:10px}
+  /* floating chat buttons */
+  .floating{position:fixed;right:18px;bottom:22px;display:flex;flex-direction:column;gap:12px;z-index:70}
+  .floating a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#3b82f6;color:white;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+  /* background silhouette overlay */
+  .bg-sil{position:fixed;left:0;right:0;top:120px;height:700px;pointer-events:none;background-image:radial-gradient(closest-side, rgba(0,0,0,0.1), transparent 60%), linear-gradient(180deg, rgba(8,10,20,0.55), rgba(2,3,6,0.6));mix-blend-mode:overlay;opacity:0.6;z-index:0}
+  /* responsive */
+  @media(max-width:1000px){.hero{grid-template-columns:1fr}.nav-inner{gap:16px}.hero-left h2{font-size:44px}}
+
+.product-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  margin-top:20px;
+}
+.product-card {
+  background:linear-gradient(180deg,#0f1620,#0b1116);
+  border:1px solid rgba(0,170,255,0.2);
+  border-radius:12px;
+  padding:18px;
+  cursor:pointer;
+  transition:transform .2s;
+}
+.product-card:hover {
+  transform:scale(1.05);
+  box-shadow:0 12px 30px rgba(0,0,0,0.6);
+}
+.product-card h3 {
+  margin:0;
+  color:var(--accent);
+}
+.product-card .short {
+  margin-top:8px;
+  font-size:14px;
+  color:var(--muted);
+}
+</style>
+</head>
+<body>
+  <!-- promo top -->
+  <div class="promo">
+    <div class="promo-left">
+      <div class="ribbon">10% off</div>
+      <div class="promo-text">Get an extra <strong>10% off</strong> your Lifetime Subscription. <a href="https://discord.gg/emperorr" target="_blank">Join Discord</a> to pay with Paypal and CreditCard!</div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="color:var(--muted);font-weight:700">Sale ends:</div>
+      <div class="countdown" id="promo-countdown">00:23:59:59</div>
+      <button class="btn btn-cta" style="margin-left:8px">Get 10% Now!</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand"><h1>EMPEROR</h1></div>
+    <div class="nav-pill">
+      <div class="nav-inner" role="tablist" aria-label="Main navigation">
+        <a class="nav-item active" href="#" onclick="activateNav(event,'home')">HOME</a>
+        <a class="nav-item" href="#" onclick="activateNav(event,'products')">PRODUCT</a>
+        <a class="nav-item" href="#" onclick="activateNav(event,'updates')">UPDATE</a>
+        <a class="nav-item" href="#" onclick="activateNav(event,'free')">FREE</a>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="countdown" id="countdown">00:23:59:59</div>
+      <button class="btn btn-cta">Get 10% Now!</button>
+      <a href="https://discord.gg/emperorr" target="_blank"><button class="btn btn-discord">JOIN DISCORD</button></a>
+      <button class="btn btn-buy">BUY NOW!</button>
+    </div>
+  </header>
+
+  <div class="bg-sil"></div>
+
+  <div class="container" style="position:relative;z-index:10">
+
+<div id="home" class="tab-content" style="display:block">
+  <div class="hero">
+    <div class="hero-left">
+      <h2 style="color:white">Welcome to EMPEROR</h2>
+      <p class="hero-desc">Choose a section from the menu above to explore our content.</p>
+    </div>
+    <div class="videos">
+      <div class="vid"><iframe src="https://www.youtube.com/embed/_QK0kJrkuaY" allowfullscreen></iframe></div>
+      <div class="vid"><iframe src="https://www.youtube.com/embed/uWOfvKZyFy4" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</div>
+
+<div id="products" class="tab-content" style="display:none">
+  <h2 style="color:white; text-align:center; margin-bottom:20px;">Our Products</h2>
+  <div class="product-grid">
+    <div class="product-card" onclick="openProduct('bypass')">
+      <h3>BYPASS 152 EMPEROR</h3>
+      <p class="short">Supported for Windows 10/11, AMD & Intel</p>
+    </div>
+    <div class="product-card" onclick="openProduct('valperplex')">
+      <h3>Val Perplex</h3>
+      <p class="short">Aimbot, Visuals, Unlock Skins, More…</p>
+    </div>
+  </div>
+
+  <!-- hiển thị chi tiết -->
+  <div id="product-detail-section" style="margin-top:30px; display:none;">
+    <div class="card">
+      <div id="product-detail"></div>
+    </div>
+  </div>
+</div>
+
+<div id="updates" class="tab-content" style="display:none">
+  <h2 style="color:white">Latest Updates</h2>
+  <p class="hero-desc">Stay tuned for the latest news and updates.</p>
+</div>
+
+<div id="free" class="tab-content" style="display:none">
+  <h2 style="color:white">Free Section</h2>
+  <p class="hero-desc">Explore free resources and tools here.</p>
+</div>
+
+  <footer style="margin-top:40px;padding:24px 0;background:transparent;color:#8894a6;text-align:center">
+    © 2025 EMPEROR. All rights reserved.
+  </footer>
+
+<script>
+function activateNav(e,id){
+  e.preventDefault();
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(tab=>tab.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+
+function startCountdown(elId,seconds){
+  let t=seconds; const el=document.getElementById(elId);
+  setInterval(function(){
+    let d=Math.floor(t/86400); let h=Math.floor((t%86400)/3600); let m=Math.floor((t%3600)/60); let s=t%60;
+    if(el) el.textContent = (d<10?'0'+d:d)+':' + (h<10?'0'+h:h) + ':' + (m<10?'0'+m:m) + ':' + (s<10?'0'+s:s);
+    t--; if(t<0) t=seconds;
+  },1000);
+}
+window.onload = function(){ startCountdown('countdown',23*3600+59*60+59); startCountdown('promo-countdown',23*3600+59*60+59); };
+
+const discordBox = `
+  <div style="margin-top:20px; padding:16px; background:#111827; border:1px solid rgba(0,170,255,0.3); border-radius:12px; text-align:center;">
+    <h4 style="color:#00aaff; margin:0 0 8px 0;">💳 Join Discord to Pay</h4>
+    <p style="color:#ccc; font-size:14px; margin:0 0 10px 0;">
+      Secure payment via PayPal & CreditCard available in our Discord.
+    </p>
+    <a href="https://discord.gg/emperorr" target="_blank" 
+       style="display:inline-block; padding:10px 20px; border-radius:8px;
+              background:linear-gradient(90deg,#00a6ff,#6f5bff); 
+              color:white; font-weight:700; text-decoration:none;">
+      JOIN DISCORD
+    </a>
+  </div>
+`;
+
+const productData = {
+  bypass: `
+    <h3>BYPASS 152 EMPEROR</h3>
+    <p><strong>Supported Systems:</strong> Windows 10/11, AMD & Intel CPUs, AMD & NVIDIA GPUs</p>
+    <p><strong>Feature:</strong> BYPASS VAN 152, Spoofer, Emulator VGC = UD</p>
+    <div class="price-box">
+      <div>10$ — 1 Day</div>
+      <div>30$ — 1 Week</div>
+      <div>65$ — 1 Month</div>
+    </div>
+    ${discordBox}
+  `,
+  valperplex: `
+    <h3>Val Perplex</h3>
+    <p><strong>Aimbot:</strong> Visible Check, No Recoil, Silent, Prediction, …</p>
+    <p><strong>Visuals:</strong> ESP, Boxes, Health Bar, Radar, …</p>
+    <p><strong>Misc:</strong> Unlock Skins, Bunny Hop, Free Cam, …</p>
+    <div class="price-box">
+      <div>12h — 4$</div>
+      <div>1 Day — 5.99$</div>
+      <div>7 Day — 20$</div>
+      <div>30 Day — 45$</div>
+      <div>Lifetime — 100$</div>
+    </div>
+    ${discordBox}
+  `
+};
+
+let currentProduct = null;
+function openProduct(key){
+  const section = document.getElementById('product-detail-section');
+  const detail = document.getElementById('product-detail');
+
+  if(currentProduct === key && section.style.display === "block"){
+    section.style.display = "none";
+    currentProduct = null;
+  } else {
+    detail.innerHTML = productData[key];
+    section.style.display = "block";
+    currentProduct = key;
+  }
+}
+</script>
+</body>
+</html>
